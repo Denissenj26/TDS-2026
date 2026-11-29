@@ -121,104 +121,133 @@
     </section>
 
     <!-- PANTALLA 02: INTRODUCCIÓN AL CONTEXTO DE LOS DATOS (MASA DE PARTÍCULAS) -->
-    <section id="screen-2" class="slide-screen w-full h-full max-w-[1440px] flex-col justify-between pb-12">
-      <div class="max-w-2xl mx-auto space-y-1.5 text-center pt-1 shrink-0">
+    <section id="screen-2" class="slide-screen w-full h-full max-w-[1440px] flex-col justify-between pb-8 pointer-events-none">
+      <div class="max-w-3xl mx-auto space-y-2 text-center pt-1 shrink-0 pointer-events-auto">
         <span class="text-[10px] tracking-widest uppercase text-wire-accent font-bold">02 // Contexto</span>
-        <h2 class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-wire-ink leading-snug">
-          Cada persona transita el espacio público bajo un propósito y una percepción diferente hacia las dificultades que se pueden presentar.
+        
+        <!-- Texto más grande con balance para evitar palabras huérfanas -->
+        <h2 class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-wire-ink leading-snug max-w-2xl mx-auto [text-wrap:balance]">
+          Cada persona transita el espacio público bajo un propósito y una percepción diferente hacia su&nbsp;entorno.
         </h2>
-        <p class="text-xs sm:text-[13px] text-wire-muted font-normal leading-relaxed">
-          A partir del levantamiento de datos en terreno de los flujos en la <span class="text-wire-ink font-semibold">Plaza Sotomayor (Valparaíso)</span> y su comparativa en la <span class="text-wire-ink font-semibold">Plaza de Mayo (Buenos Aires)</span>, la investigación demuestra que el espacio público no es neutro, evidenciando que la experiencia peatonal responden a patrones que afectan a diferentes grupos de transeúntes.
-        </p>
+        
+        <!-- Párrafos de texto más pequeño -->
+        <div class="text-[13.5px] sm:text-[14.5px] text-wire-muted font-normal leading-relaxed space-y-1.5 max-w-2xl mx-auto [text-wrap:pretty]">
+          <p>
+            A partir del levantamiento de datos sobre los flujos en la <span class="text-wire-ink font-semibold">Plaza Sotomayor (Valparaíso)</span> y su comparativa en la <span class="text-wire-ink font-semibold">Plaza de Mayo (Buenos Aires)</span>, la investigación demuestra que el espacio público no es neutro, evidenciando que la experiencia peatonal responde a patrones que afectan a diferentes grupos de&nbsp;transeúntes.
+          </p>
+          <p>
+            Cruzar perfil, motivo y dificultades permite ver cómo se condiciona la vida diaria de quienes usan la plaza, distinguiendo qué dinámicas se repiten en su uso y qué cambia según cada&nbsp;persona.
+          </p>
+        </div>
+
+        <!-- Explicación de colores dispuesta justo después del párrafo con misma altura/tamaño que encuestas -->
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11.5px] font-medium text-slate-600 select-none">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#e24a5b]"></span> Estudiante</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f28e4b]"></span> Trabajador</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#62b07c]"></span> Turista</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#9f82c4]"></span> Jubilado</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f0c652]"></span> Desempleado</span>
+        </div>
       </div>
 
-      <!-- Visualización Masa de Partículas Comparativa con separación equilibrada -->
-      <div id="s2-masses-wrapper" class="relative flex-1 w-full min-h-[300px] mt-4 mb-4">
-        <canvas id="context-masses-canvas" class="w-full h-full"></canvas>
-
-        <!-- Tooltip interactivo al interactuar con cada círculo -->
-        <div id="s2-hover-tooltip" class="hidden absolute min-w-[240px] max-w-[310px] bg-white/95 text-wire-ink border border-wire-border p-3.5 rounded-2xl shadow-xl pointer-events-none z-30 text-xs leading-relaxed backdrop-blur transition-all duration-150">
-          <div class="flex items-center pb-2 mb-2 border-b border-wire-border/60">
-            <span id="s2-tip-badge" class="font-bold text-[11px] px-2.5 py-0.5 rounded-full text-white"></span>
+      <!-- Contenedor transparente donde se proyecta el tooltip sobre los círculos del lienzo maestro -->
+      <div id="s2-masses-wrapper" class="relative flex-1 w-full min-h-[300px] mt-2 mb-2 pointer-events-none">
+        <!-- Tooltip interactivo con cantidad exacta, porcentaje, ritmo, evaluación de desplazamiento y observaciones -->
+        <div id="s2-hover-tooltip" class="hidden absolute min-w-[270px] max-w-[360px] bg-white/95 text-wire-ink border border-wire-border p-4 rounded-2xl shadow-xl pointer-events-none z-30 text-xs leading-relaxed backdrop-blur transition-all duration-150">
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-wire-border/60">
+            <span id="s2-tip-badge" class="font-bold text-[11px] px-2.5 py-0.5 rounded-full text-white shadow-xs"></span>
+            <span id="s2-tip-city" class="text-[10px] font-bold uppercase tracking-wider text-wire-muted"></span>
           </div>
-          <div id="s2-tip-title" class="font-bold text-sm mb-1 text-wire-ink"></div>
-          <div id="s2-tip-desc" class="text-xs text-wire-muted mb-2.5 leading-relaxed"></div>
-          <div id="s2-tip-stats" class="text-[11px] bg-wire-card/80 p-2.5 rounded-xl space-y-1.5"></div>
+          <div id="s2-tip-title" class="font-bold text-sm mb-1.5 text-wire-ink"></div>
+          <p id="s2-tip-desc" class="text-xs text-wire-muted mb-3 leading-relaxed"></p>
+          <div class="text-[11px] bg-wire-card/90 p-2.5 rounded-xl space-y-1.5 border border-wire-border/50">
+            <div class="flex items-center justify-between text-wire-muted">
+              <span>Ritmo:</span>
+              <span id="s2-tip-speed" class="text-wire-ink font-semibold"></span>
+            </div>
+            <div class="flex items-center justify-between text-wire-muted">
+              <span class="whitespace-nowrap">Evaluación de desplazamiento:</span>
+              <span id="s2-tip-comfort" class="text-wire-accent font-semibold ml-2 text-right"></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- PANTALLA 03: DATOS RECOPILADOS (PERFILES Y MOTIVOS A PANTALLA COMPLETA) -->
-    <section id="screen-3" class="slide-screen w-full h-full max-w-[1620px] flex-col justify-between relative pb-4">
+    <section id="screen-3" class="slide-screen w-full h-full max-w-[1620px] flex-col justify-between relative pb-4 pointer-events-none">
       <!-- Encabezado centrado limpio -->
-      <div class="max-w-3xl mx-auto text-center pt-1 shrink-0 space-y-1">
+      <div class="max-w-3xl mx-auto text-center pt-1 shrink-0 space-y-1 pointer-events-auto">
         <span class="text-[10px] tracking-widest uppercase text-wire-accent font-bold">03 // Perfiles</span>
         <h2 class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-wire-ink">
           Densidad de Perfiles y Conexiones de Uso
         </h2>
       </div>
 
-      <!-- Lienzo a pantalla completa para las constelaciones -->
-      <div class="relative flex-1 w-full min-h-[280px] md:min-h-[340px] my-1">
-        <canvas id="constellation-canvas" class="w-full h-full cursor-pointer"></canvas>
-
-        <!-- Panel flotante completo con scroll interno si es necesario para evitar cortes -->
-        <div id="s3-detail-modal" class="hidden absolute top-2 right-4 w-[330px] max-w-[90vw] max-h-[85vh] overflow-y-auto bg-white/95 border border-wire-border rounded-3xl p-5 shadow-2xl backdrop-blur z-30 transition-all duration-300">
-          <div class="flex items-center justify-between pb-2.5 border-b border-wire-border/50">
-            <span id="s3-pct-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-wire-card text-wire-ink">32%</span>
-            <button onclick="closeS3DetailModal()" class="w-6 h-6 rounded-full bg-wire-card hover:bg-wire-border/60 text-wire-ink flex items-center justify-center text-xs font-bold cursor-pointer transition">✕</button>
+      <!-- Contenedor transparente donde flota el modal de detalle sobre las constelaciones -->
+      <div id="s3-constellation-wrapper" class="relative flex-1 w-full min-h-[280px] md:min-h-[340px] my-1 pointer-events-none">
+        <!-- Panel flotante compacto sin scroll, ubicado a la izquierda para no tapar los motivos de recorrido -->
+        <div id="s3-detail-modal" class="hidden absolute top-2 left-4 sm:left-8 w-[310px] max-w-[88vw] bg-white/95 border border-wire-border rounded-2xl p-4 shadow-xl backdrop-blur z-30 transition-all duration-300 pointer-events-auto select-none">
+          <div class="flex items-center justify-between pb-2 border-b border-wire-border/50">
+            <span id="s3-pct-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-wire-card text-wire-ink">32%</span>
+            <button onclick="closeS3DetailModal()" class="w-5 h-5 rounded-full bg-wire-card hover:bg-wire-border/60 text-wire-ink flex items-center justify-center text-xs font-bold cursor-pointer transition">✕</button>
           </div>
 
-          <div class="mt-3.5 flex items-center gap-3">
-            <span id="s3-color-dot" class="w-4 h-4 rounded-full bg-wire-accent"></span>
-            <h3 id="s3-title" class="text-lg font-bold text-wire-ink">Estudiante</h3>
+          <div class="mt-2.5 flex items-center gap-2.5">
+            <span id="s3-color-dot" class="w-3.5 h-3.5 rounded-full bg-wire-accent shrink-0"></span>
+            <div>
+              <h3 id="s3-title" class="text-base font-bold text-wire-ink leading-tight">Estudiante</h3>
+              <span id="s3-count-tag" class="text-[10.5px] font-semibold text-wire-muted">17 personas</span>
+            </div>
           </div>
-          <p id="s3-desc" class="text-xs text-wire-muted mt-1.5 leading-relaxed">
+          <p id="s3-desc" class="text-[11.5px] text-wire-muted mt-1.5 leading-relaxed">
             Desplazamiento diario hacia centros de estudio y combinación con locomoción colectiva.
           </p>
 
-          <!-- Motivo del Recorrido -->
-          <div class="mt-4">
-            <span class="text-[10px] uppercase tracking-wider text-wire-muted font-bold block mb-2">Motivo del Recorrido</span>
-            <div id="s3-motives-list" class="space-y-2">
-              <!-- Se genera dinámicamente -->
+          <!-- Motivo del Recorrido con revelación al pasar el cursor (sin scroll) -->
+          <div class="mt-3">
+            <span class="text-[10px] uppercase tracking-wider text-wire-muted font-bold block mb-1.5">Motivo del Recorrido</span>
+            <div id="s3-motives-list" class="space-y-1.5">
+              <!-- Se genera dinámicamente con interacción hover y barra de 25 puntos -->
             </div>
           </div>
 
-          <div class="mt-4 pt-3 border-t border-wire-border/50 space-y-1.5">
+          <div class="mt-3 pt-2 border-t border-wire-border/50">
             <div class="flex items-center justify-between text-xs">
-              <span class="text-wire-muted">Ritmo:</span>
-              <span id="s3-speed" class="font-semibold text-wire-ink">Rápido</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-wire-muted whitespace-nowrap">Mayor dificultad:</span>
-              <span id="s3-top-diff" class="font-semibold text-wire-coral ml-2 text-right">Dificultad para cruzar las calles</span>
+              <span class="text-wire-muted whitespace-nowrap text-[11px]">Mayor dificultad:</span>
+              <span id="s3-top-diff" class="font-semibold text-wire-coral ml-2 text-right text-[11px]">Dificultad para cruzar las calles</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Barra deslizadora / Slider continuo elevado holgadamente por encima de la flecha con z-index alto -->
-      <div class="w-full flex justify-center items-center mb-8 z-50 relative pointer-events-auto select-none">
-        <div class="inline-flex flex-col items-center bg-white/95 backdrop-blur-md px-6 py-2.5 rounded-2xl border border-wire-border shadow-md">
-          <div class="flex items-center justify-between w-[310px] sm:w-[350px] text-[11px] font-bold text-wire-muted mb-1.5 px-1 select-none">
-            <span id="slider-label-chile" class="cursor-pointer transition text-wire-ink font-bold" onclick="setScreen3Slider(0)">Chile (Valparaíso)</span>
-            <span id="slider-label-ambos" class="cursor-pointer transition hover:text-wire-ink text-[10px] uppercase tracking-wider" onclick="setScreen3Slider(50)">Comparativa (Promedio)</span>
-            <span id="slider-label-arg" class="cursor-pointer transition hover:text-wire-ink" onclick="setScreen3Slider(100)">Argentina (Bs. As.)</span>
-          </div>
-          <div class="relative w-[310px] sm:w-[350px] flex items-center">
-            <input
-              id="s3-territory-slider"
-              type="range"
-              min="0"
-              max="100"
-              step="1"
-              value="0"
-              oninput="onScreen3SliderChange(this.value)"
-              onchange="onScreen3SliderChange(this.value)"
-              class="w-full cursor-pointer focus:outline-none"
-            />
-          </div>
+      <!-- Filtros de territorio: 3 apartados clickeables ubicados más abajo sin chocar con la flecha -->
+      <div class="w-full flex justify-center items-center mb-3 z-50 relative pointer-events-auto select-none">
+        <div class="inline-flex items-center p-1.5 bg-white/95 backdrop-blur-md rounded-2xl border border-wire-border shadow-md gap-1">
+          <button
+            id="s3-tab-valpo"
+            type="button"
+            onclick="selectScreen3Territory('valparaiso')"
+            class="px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 bg-wire-ink text-white shadow-xs cursor-pointer"
+          >
+            Plaza Sotomayor
+          </button>
+          <button
+            id="s3-tab-ambos"
+            type="button"
+            onclick="selectScreen3Territory('ambos')"
+            class="px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 text-wire-muted hover:text-wire-ink hover:bg-wire-card cursor-pointer"
+          >
+            Todos los datos juntos
+          </button>
+          <button
+            id="s3-tab-ba"
+            type="button"
+            onclick="selectScreen3Territory('buenosaires')"
+            class="px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 text-wire-muted hover:text-wire-ink hover:bg-wire-card cursor-pointer"
+          >
+            Plaza de Mayo
+          </button>
         </div>
       </div>
     </section>
